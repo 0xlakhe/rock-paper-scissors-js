@@ -4,6 +4,7 @@ log = console.log;
 let humanScore = 0;
 let computerScore = 0;
 
+//getting computer choice
 function fetchComputerChoice() {
   let randomNumber = Math.random();
   let computerChoice;
@@ -23,13 +24,16 @@ function fetchComputerChoice() {
   }
 }
 
+//getting human choice
 function getHumanChoice() {
   let humanChoice = prompt("Choose between Rock, Paper and Scissor.");
   log(humanChoice);
   return humanChoice;
 }
 
+//main game
 function playGame() {
+  //function that is resposible for comparing human and computer choice
   function playRound(humanChoice, computerChoice) {
     hChoice = humanChoice.toUpperCase();
     cChoice = computerChoice.toUpperCase();
@@ -72,6 +76,8 @@ function playGame() {
       log("You lose :(:(:(");
     }
   }
+
+  //this is responsible for running the game for only 5 rounds.
   if (humanScore + computerScore != 5) {
     playRound(getHumanChoice(), fetchComputerChoice());
     playGame();
