@@ -31,44 +31,44 @@ function getHumanChoice() {
   return humanChoice;
 }
 
-//main game
-function playGame() {
-  //function that is resposible for comparing human and computer choice
-  function playRound(humanChoice, computerChoice) {
-    hChoice = humanChoice.toUpperCase();
-    cChoice = computerChoice.toUpperCase();
-    let human = false;
+//function that is resposible for comparing human and computer choice
+function playRound(humanChoice, computerChoice) {
+  hChoice = humanChoice.toUpperCase();
+  cChoice = computerChoice.toUpperCase();
+  let human = false;
 
-    if (hChoice == cChoice) {
-      tie = "Its a tie";
-      log(tie);
-      return tie;
-    } else if (hChoice == "ROCK" && cChoice == "PAPER") {
-      log("You lose! Paper beats Rock");
-    } else if (hChoice == "SCISSOR" && cChoice == "ROCK") {
-      log("You lose! Rock beats Scissor");
-    } else if (hChoice == "PAPER" && cChoice == "SCISSOR") {
-      log("You lose! Scissor beats Paper");
-    } else if (hChoice == "PAPER" && cChoice == "ROCK") {
-      log("You win! Paper beats Rock");
-      human = true;
-    } else if (hChoice == "ROCK" && cChoice == "SCISSOR") {
-      log("You win! Rock beats Scissor");
-      human = true;
-    } else if (hChoice == "SCISSOR" && cChoice == "PAPER") {
-      log("You win! Scissor beats Paper");
-      human = true;
-    }
-
-    if (human == true) {
-      humanScore++;
-      log("human score:", humanScore);
-    } else {
-      computerScore++;
-      log("computer score:", computerScore);
-    }
+  if (hChoice == cChoice) {
+    tie = "Its a tie";
+    log(tie);
+    return tie;
+  } else if (hChoice == "ROCK" && cChoice == "PAPER") {
+    log("You lose! Paper beats Rock");
+  } else if (hChoice == "SCISSOR" && cChoice == "ROCK") {
+    log("You lose! Rock beats Scissor");
+  } else if (hChoice == "PAPER" && cChoice == "SCISSOR") {
+    log("You lose! Scissor beats Paper");
+  } else if (hChoice == "PAPER" && cChoice == "ROCK") {
+    log("You win! Paper beats Rock");
+    human = true;
+  } else if (hChoice == "ROCK" && cChoice == "SCISSOR") {
+    log("You win! Rock beats Scissor");
+    human = true;
+  } else if (hChoice == "SCISSOR" && cChoice == "PAPER") {
+    log("You win! Scissor beats Paper");
+    human = true;
   }
 
+  if (human == true) {
+    humanScore++;
+    log("human score:", humanScore);
+  } else {
+    computerScore++;
+    log("computer score:", computerScore);
+  }
+}
+
+//main game
+function playGame() {
   if (humanScore + computerScore == 5) {
     if (humanScore > computerScore) {
       log("You Win!!!");
@@ -76,7 +76,6 @@ function playGame() {
       log("You lose :(:(:(");
     }
   }
-
   //this is responsible for running the game for only 5 rounds.
   if (humanScore + computerScore != 5) {
     playRound(getHumanChoice(), fetchComputerChoice());
