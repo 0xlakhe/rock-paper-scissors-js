@@ -29,38 +29,6 @@ function getHumanChoice() {
   return humanChoice;
 }
 
-/* function playRound(humanChoice, computerChoice) {
-  hChoice = humanChoice.toUpperCase();
-  cChoice = computerChoice.toUpperCase();
-  let human = false;
-
-  if (hChoice == "ROCK" && cChoice == "PAPER") {
-    log("You lose! Paper beats Rock");
-  } else if (hChoice == "SCISSOR" && cChoice == "ROCK") {
-    log("You lose! Rock beats Scissor");
-  } else if (hChoice == "PAPER" && cChoice == "SCISSOR") {
-    log("You lose! Scissor beats Paper");
-  } else if (hChoice == "PAPER" && cChoice == "ROCK") {
-    log("You win! Paper beats Rock");
-    human = true;
-  } else if (hChoice == "ROCK" && cChoice == "SCISSOR") {
-    log("You win! Rock beats Scissor");
-    human = true;
-  } else if (hChoice == "SCISSOR" && cChoice == "PAPER") {
-    log("You win! Scissor beats Paper");
-    human = true;
-  }
-
-  if (human == true) {
-    humanScore++;
-    log("human score:", humanScore);
-  } else {
-    computerScore++;
-    log("computer score:", computerScore);
-  }
-}
- */
-
 function playGame() {
   function playRound(humanChoice, computerChoice) {
     hChoice = humanChoice.toUpperCase();
